@@ -38,3 +38,15 @@ If the netmeta package is available, cross-check with `netmeta()` and use `netsp
 
 ## Causal meta-analysis: a caution for ratio measures
 Berenfeld et al. (2025, arXiv:2505.20168, "Causal Meta-Analysis: Rethinking the Foundations of Evidence-Based Medicine"; check the published version) show that classical fixed- and random-effects estimators have a clear causal interpretation for risk differences, but for risk and odds ratios the pooled value need not equal the effect in any defined target population, and they propose arm-based causal aggregation. Practical rule: state the target population of the pooled effect; for binary outcomes, report the risk difference beside RR or OR; for ratio-of-means effects (e.g., profits), say that the pooled ratio is an average across trials, not the effect for a named population, and where arm-level means are in comparable units, check the conclusion with an arm-based estimate.
+
+## Audit example: Sinopoulou et al. (2026, Inflamm Bowel Dis 32(1), 53-66, https://doi.org/10.1093/ibd/izaf191)
+Immunomodulators and advanced therapies for inducing remission in Crohn's disease: 79 RCTs, 20,724 participants, frequentist random-effects NMA (netmeta), risk ratios.
+Strengths to copy: GRADE for NMA in two stages (direct and indirect evidence, then network imprecision and incoherence), rated in duplicate; absolute effects (risk difference, NNT) beside every RR; magnitude labels (small, moderate, large) from thresholds agreed in a Delphi survey of stakeholders rather than the authors' own judgement; a registered protocol; sensitivity analyses (concomitant thiopurine use, biologic-only trials, trials from 2003 onward); missing outcomes counted as treatment failures.
+Checks for this kind of network:
+- **Different time points in one node:** endpoints from 2 to 30 weeks were pooled, using each trial's primary endpoint. Remission depends on when it is measured, so this is a transitivity problem; prefer a time-window rule (e.g., 6 to 14 weeks for induction) or time as a node attribute, and report how many trials fall outside it.
+- **Nodes defined by a trial-level proportion:** "combination therapy" meant more than 50% of participants on a thiopurine. A node built from a share of patients mixes monotherapy and combination; name the threshold in the node definition and show the result at other thresholds (the paper's 20% exclusion is one).
+- **One baseline risk for all comparisons:** RD and NNT came from a single pooled placebo rate (189 per 1,000). Placebo rates differ by population (biologic-naive vs exposed) and era; give absolute effects for at least two baseline risks.
+- **Inconsistency:** report a global test (design-by-treatment) and node-splitting, not only loop-specific checks; say how many comparisons rest on indirect evidence only.
+- **Ranking:** SUCRA ranks are unstable when estimates are imprecise; report them with the RRs and certainty, not alone.
+- **Tools:** risk of bias with RoB 1 rather than RoB 2; CINeMA as an alternative to GRADE-NMA for confidence ratings; comparison-adjusted funnel plots are hard to read with few trials per comparison.
+
