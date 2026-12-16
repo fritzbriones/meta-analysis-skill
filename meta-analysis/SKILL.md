@@ -19,6 +19,7 @@ Core principle: **the pooled number is only as good as the effect sizes and the 
 | 5 Certainty (GRADE), common errors and retractions, reporting | `references/reporting.md` |
 | Prevalence, umbrella review / meta-meta-analysis, or MASEM and correlation-based meta-analysis | `references/special-designs.md` |
 | Network meta-analysis (several interventions compared through common comparators); causal meta-analysis caution for ratio measures | `references/network-meta-analysis.md`, `scripts/run_nma.R` |
+| Figures (forest with prediction interval, contour funnel, Baujat, leave-one-out, bubble, risk-of-bias traffic light, network graph) and extracting candidate statistics from study PDFs | `references/figures-and-pdf-extraction.md`, `scripts/plots.R`, `scripts/extract_stats.py` |
 | 6 Audit a published meta-analysis | `references/reporting.md`, section "Audit checklist", and `references/special-designs.md` |
 Run the analysis with `scripts/run_meta.R` (tested on `examples/example_effects.csv`, simulated data).
 

@@ -1,0 +1,7 @@
+study_id,Randomization,Deviations,Missing data,Measurement,Selection of result,Overall
+S01,low,low,some,low,low,some
+S02,low,some,low,some,low,some
+S03,some,low,high,low,some,high
+S04,low,low,low,low,low,low
+S05,low,some,some,high,low,high
+S06,low,low,low,some,low,some
