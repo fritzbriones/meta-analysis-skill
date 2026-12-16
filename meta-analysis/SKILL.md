@@ -90,6 +90,7 @@ Read `references/reporting.md`: GRADE for each outcome and category, summary-of-
 - Fisher, Carpenter, Morris, Freeman & Tierney (2017), within-trial vs across-trial subgroup comparisons, BMJ j573, https://doi.org/10.1136/bmj.j573
 - Schandelmaier et al. (2020), ICEMAN credibility of effect modification, CMAJ 192(32), https://doi.org/10.1503/cmaj.200077
 - Sinopoulou et al. (2026), NMA audit example, Inflamm Bowel Dis 32(1), 53-66, https://doi.org/10.1093/ibd/izaf191
+- Li, Li, Ma & Chen (2026), NMA audit example, Front Immunol 17, 1706446, https://doi.org/10.3389/fimmu.2026.1706446
 - Harrer, Cuijpers, Furukawa & Ebert (2021), Doing Meta-Analysis with R: A Hands-On Guide, Chapman & Hall/CRC, https://doi.org/10.1201/9781003107347 (free online edition; the {dmetar} companion package)
 - Chen et al. (2021), retractions of meta-analyses, Syst Rev 10, 267, https://doi.org/10.1186/s13643-021-01822-2
 - Kadlec, Sainani & Nimphius (2023), common errors in meta-analyses, Sports Med 53(2), https://doi.org/10.1007/s40279-022-01766-0
