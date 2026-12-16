@@ -1,0 +1,75 @@
+---
+name: meta-analysis
+description: Plan, run, check and report a meta-analysis for a systematic review in management, economics or the social sciences - effect-size extraction and conversion, multilevel random-effects models with robust variance estimation for dependent effects, heterogeneity and prediction intervals, moderator tests, small-study tests, sensitivity analyses, GRADE certainty, and reporting tables and figures, in R with metafor and clubSandwich.
+---
+
+# Meta-analysis
+
+Use when a systematic review pools quantitative results: planning a meta-analysis in a protocol, extracting and converting effect sizes, running the models, checking an assistant's extraction, writing the Results, or auditing someone else's meta-analysis.
+
+Core principle: **the pooled number is only as good as the effect sizes and the rules fixed before seeing them.** Extract from the full text with a page for every value, fix the model and thresholds in the protocol, report every analysis that was run, and say plainly when a category is too thin to pool.
+
+## How this skill is organised
+| Phase | Read |
+|---|---|
+| 1 Plan (protocol) | this file |
+| 2 Extract and convert effect sizes | `references/effect-sizes.md` |
+| 3 Model, heterogeneity, moderators | `references/models-and-tests.md` |
+| 4 Small-study effects and sensitivity | `references/models-and-tests.md` |
+| 5 Certainty (GRADE) and reporting | `references/reporting.md` |
+| 6 Audit a published meta-analysis | `references/reporting.md`, section "Audit checklist" |
+Run the analysis with `scripts/run_meta.R` (tested on `examples/example_effects.csv`, simulated data).
+
+## Phase 1: Plan before any effect size is extracted
+Fix these in the protocol or registration (OSF, PROSPERO) and do not change them after seeing results; any later change is an amendment with a date and a reason:
+1. **Question and the null hypothesis of each test.** If earlier reviews already pooled the average effect, the contribution is usually a moderator question; say the average effect is treated as established (e.g., Busso et al., 2023, for business training).
+2. **Effect-size metric** for each outcome (log ratio of means for profits and sales reported in levels; standardized mean difference for scales; log odds ratio for binary outcomes; correlations only for correlational designs). One metric per analysis.
+3. **Unit and dependence:** study (trial) is the cluster; several outcomes, follow-ups or arms per study are expected. Plan a multilevel model with robust variance estimation, not one effect per study chosen by hand.
+4. **Pooling threshold:** minimum number of studies per category before pooling (often 5), and before small-study tests (10 studies, not 10 effect sizes).
+5. **Moderators** with a reason for each; no fishing.
+6. **Sensitivity analyses**, listed one by one.
+7. **Smallest effect of interest** for interpretation (e.g., a 5% change in profits).
+8. **Missing statistics:** author contact with one reminder; no imputation of effect sizes from p-values alone without saying so.
+9. **Coder procedure:** calibration rounds, double extraction of a sample, re-checking of every effect size used in the synthesis.
+
+## Phase 2: Extract and convert
+Read `references/effect-sizes.md`. Rules:
+- Extract from the full text (tables, appendix, online supplement), never from the abstract. Record page or table for every number.
+- Prefer intention-to-treat estimates; record treatment-on-the-treated separately.
+- Record every eligible outcome and follow-up, including nulls and negative results, not only the headline.
+- For cluster-randomized trials without a cluster-adjusted SE, apply the design effect and log it.
+- AI may pre-fill only in a separate column; a human verifies every value. AI is never a coder in reliability statistics.
+
+## Phase 3-4: Run the models
+```
+Rscript scripts/run_meta.R --data effects.csv --measure yi|ROM|SMD \
+  --moderator category --min_k 5 --min_k_bias 10 --rho 0.6 --out results
+```
+Input: one row per effect size with `study_id`, `es_id` and either `yi`, `vi` or raw means, SDs and ns. Optional: `rob`, `itt`, `published` and moderators. Output: `results.json` (overall CR2 estimate, 95% CI, Satterthwaite df, prediction interval, tau-squared and I-squared by level, moderator estimates and HTZ test for levels meeting the threshold, Egger-type and PET-PEESE tests when there are enough studies, sensitivity analyses), `forest.png`, `funnel.png`.
+The script refuses to pool below `--min_k` studies and keeps thin moderator levels out of the test; this is deliberate (a test on one or two studies gives meaningless F statistics).
+Read `references/models-and-tests.md` for the choices behind the script and how to interpret warnings.
+
+## Phase 5: Certainty and reporting
+Read `references/reporting.md`: GRADE for each outcome and category, summary-of-findings table, what to report in text, tables and figures, and wording rules (prediction interval reported beside the CI; non-significance is not evidence of no effect; a pooled estimate is not a causal claim unless the included designs are causal).
+
+## Checks before reporting
+- Recount k studies and k effects from the data file; they match the text, tables and PRISMA flow.
+- Every effect size in the synthesis traced to a page; a random 10-20% re-extracted against the papers.
+- Every pre-registered analysis reported, including those that were not possible and why.
+- Results file, tables and text give the same numbers (round once, from the file).
+- Deviations from protocol listed in a table.
+
+## Sources (DOIs verified on Crossref)
+- Viechtbauer (2010), metafor, J Stat Softw 36(3), https://doi.org/10.18637/jss.v036.i03
+- Hedges, Tipton & Johnson (2010), robust variance estimation, Res Synth Methods 1(1), https://doi.org/10.1002/jrsm.5
+- Tipton (2015), small-sample RVE, Psychol Methods 20(3), https://doi.org/10.1037/met0000011
+- Tipton & Pustejovsky (2015), HTZ tests of moderators, JEBS 40(6), https://doi.org/10.3102/1076998615606099
+- Pustejovsky & Tipton (2022), working models for RVE, Prev Sci 23(3), https://doi.org/10.1007/s11121-021-01246-3
+- Rodgers & Pustejovsky (2021), selective reporting tests with dependent effects, Psychol Methods 26(2), https://doi.org/10.1037/met0000300
+- Stanley & Doucouliagos (2014), PET-PEESE, Res Synth Methods 5(1), https://doi.org/10.1002/jrsm.1095
+- Hedges, Gurevitch & Curtis (1999), response ratios, Ecology 80(4), https://doi.org/10.1890/0012-9658(1999)080[1150:TMAORR]2.0.CO;2
+- Higgins & Thompson (2002), I-squared, Stat Med 21(11), https://doi.org/10.1002/sim.1186
+- IntHout et al. (2016), prediction intervals, BMJ Open 6(7), https://doi.org/10.1136/bmjopen-2015-010247
+- Viechtbauer & Cheung (2010), outlier and influence diagnostics, Res Synth Methods 1(2), https://doi.org/10.1002/jrsm.11
+- Page et al. (2021), PRISMA 2020, BMJ, https://doi.org/10.1136/bmj.n71
+Cite only for what they say; check specific claims with the citation-claim-checker skill.

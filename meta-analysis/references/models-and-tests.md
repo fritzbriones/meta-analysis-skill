@@ -1,0 +1,38 @@
+# Models, heterogeneity, moderators, small-study effects and sensitivity
+
+Part of the meta-analysis skill. `scripts/run_meta.R` implements the defaults below.
+
+## Default model: correlated-and-hierarchical effects with RVE
+- Random effects at two levels: between studies and between effect sizes within studies (`rma.mv(yi, V, random = ~ 1 | study_id/es_id)`).
+- Sampling covariance within studies approximated with an assumed correlation rho (default 0.6) via `vcalc()`; report rho and test 0.5 and 0.8 in sensitivity (Pustejovsky & Tipton, 2022).
+- Inference with cluster-robust CR2 standard errors and Satterthwaite degrees of freedom (`clubSandwich::coef_test`), so results stay valid if the working model is wrong (Hedges et al., 2010; Tipton, 2015).
+- If Satterthwaite df < 4, the p-value is unreliable; report the estimate descriptively (Tipton, 2015).
+- One effect per study (no dependence): `rma(yi, vi, method = "REML")`, with Knapp-Hartung adjustment.
+
+## Heterogeneity
+- Report tau-squared at each level and I-squared by level (share of total variance; Higgins & Thompson, 2002, generalised to three levels).
+- Always report the 95% prediction interval beside the CI: the CI says where the average is; the PI says where the effect of a new comparable study is likely to fall (IntHout et al., 2016). A PI that includes zero or harm changes the practical message even when the average is positive.
+- Q tests alone are not a measure of heterogeneity size.
+
+## Moderators
+- Pre-registered moderators only; exploratory ones labelled as such.
+- Category moderator: fit without intercept (one estimate per level) and test equality of levels with the HTZ Wald test (`Wald_test(..., test = "HTZ")`; Tipton & Pustejovsky, 2015).
+- Only levels meeting the pooling threshold enter the test; thinner levels are reported narratively. With one or two studies per level the test is meaningless (the script enforces this).
+- Continuous moderators: report the slope with CR2 SE and df; centre the variable.
+- A moderator difference is an association between study features, not a causal effect of the feature: say so.
+- With covariates (e.g., hours of training, firm size), report the category test with and without them.
+
+## Small-study effects and selective reporting
+- Run only with at least 10 studies in the analysis (studies, not effect sizes).
+- Egger-type test adapted for dependent effects: add the standard error as a moderator in the multilevel model and test it with CR2 (Rodgers & Pustejovsky, 2021). A significant slope means small studies show larger effects; publication bias is one explanation among several (heterogeneity, design differences).
+- PET-PEESE (Stanley & Doucouliagos, 2014) as sensitivity: PET intercept (SE as moderator); if it is significant, report the PEESE intercept (variance as moderator).
+- Funnel plot of study-level averages for display; do not read asymmetry by eye alone.
+- Add design checks that do not need a model: published versus working papers, registered versus unregistered trials, registered trials without reported results.
+
+## Sensitivity analyses (report all that were planned)
+- Alternative rho (0.5, 0.8); leave-one-study-out (range of estimates); excluding high risk of bias; ITT only; tier 1 (randomized) only; alternative follow-up; alternative metric (SMD); excluding converted or approximate effect sizes; published only versus working papers.
+- Influence diagnostics (Viechtbauer & Cheung, 2010): Cook's distance and hat values; never delete an outlier silently.
+- Report which sensitivity analyses change the conclusion, and say so in the Discussion.
+
+## When not to pool
+- Fewer studies than the threshold; incompatible metrics; designs that do not estimate the same quantity (e.g., correlational and experimental); extreme heterogeneity with no plausible common effect. Then synthesize narratively with the SWiM items (vote counting by direction only, with an effect direction plot) and say why pooling was not done.
