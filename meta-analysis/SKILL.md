@@ -82,6 +82,7 @@ Read `references/reporting.md`: GRADE for each outcome and category, summary-of-
 - Kuiper & Ryan (2018), time interval and cross-lagged conclusions, Struct Equ Modeling 25(5), https://doi.org/10.1080/10705511.2018.1431046
 - Shaffer, DeGeest & Li (2016), discriminant validity of related constructs, Organ Res Methods 19(1), https://doi.org/10.1177/1094428115598239
 - Tonidandel, LeBreton & Johnson (2009), significance of relative weights, Psychol Methods 14(4), https://doi.org/10.1037/a0017735
+- Lee, Kaul, Krumholz, Pocock, Lam & Zannad (2026), what makes a meta-analysis believable, Lancet 408(10560), 1143-1146, https://doi.org/10.1016/S0140-6736(26)01087-1
 - Chen et al. (2021), retractions of meta-analyses, Syst Rev 10, 267, https://doi.org/10.1186/s13643-021-01822-2
 - Kadlec, Sainani & Nimphius (2023), common errors in meta-analyses, Sports Med 53(2), https://doi.org/10.1007/s40279-022-01766-0
 - Xu et al. (2025), retracted trials in meta-analyses (VITALITY), BMJ 389, e082068, https://doi.org/10.1136/bmj-2024-082068

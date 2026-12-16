@@ -28,6 +28,19 @@ Write a reason for every downgrade. Present a summary-of-findings table: outcome
 - Loignon et al. (2026, JAP): journal checklist, data and code on OSF, author contact with response counts, coder calibration, bare-bones analysis; cross-lagged MASEM with time lag as a moderator (see special-designs.md C1).
 - Busso, Park & Irazoque (2023, IDB working paper): 44 studies, 68 programmes, 431 estimates on business training; content categories that a new review should map onto.
 
+## Believability check before writing the conclusion (Lee et al., 2026)
+Lee, Kaul, Krumholz, Pocock, Lam & Zannad (2026, Lancet 408(10560), 1143-1146, https://doi.org/10.1016/S0140-6736(26)01087-1) judge a meta-analysis on whether three things line up. Use it as a structured guide, not a score; their ten-item checklist is in the paper's table (only secondary summaries were read here, so check the original before quoting items).
+- **Evidence:** are the included studies rigorous, complete, trustworthy and relevant to the question? Beyond risk of bias, check selective reporting, retractions and data-integrity problems, including possibly fabricated trials (see "Common errors and retractions" below).
+- **Methods:** registered in advance, done openly, analysed in a way that fits the data (models-and-tests.md).
+- **Inference:** does the pooled result make clinical or practical sense, given the populations, interventions, comparators and outcomes that were combined?
+Points to apply:
+- Ask first whether the studies should be pooled at all; a review without a summary estimate is sometimes the right result ("When not to pool", models-and-tests.md).
+- More studies do not mean stronger evidence: pooling mismatched populations, treatments, comparators or outcomes gives false precision.
+- I-squared measures statistical heterogeneity, not credibility; low I-squared does not make clinically different studies comparable.
+- Individual-participant-data meta-analysis is not automatically better than a well-designed study-level one.
+- An early meta-analysis of a safety signal can be useful for prompting further work and still be overinterpreted; word such results as signals.
+- A body's grading rule (e.g., a guideline's "level A" criteria) is that body's framework, not a general statistical standard; name the framework when citing it.
+
 ## Common errors and why meta-analyses get retracted
 - Retractions of meta-analyses for methodological flaws have been increasing, especially after 2015, while retractions for ethical violations have been decreasing (Chen et al., 2021, Syst Rev 10, 267, https://doi.org/10.1186/s13643-021-01822-2).
 - The most frequent statistical error is the SE/SD mix-up: putting a standard error where a standard deviation belongs, which inflates SMDs. Among the 20 most highly cited meta-analyses in strength and conditioning research, 85% contained statistical errors and 45% had at least one effect size computed with an SE instead of an SD; 60% of SMDs above 3 came from this mix-up (Kadlec, Sainani & Nimphius, 2023, Sports Med 53(2), https://doi.org/10.1007/s40279-022-01766-0). The same mix-up led to the retraction of two meta-analyses on blood pressure and supplements in the Journal of Human Hypertension (Retraction Watch, 2019).
