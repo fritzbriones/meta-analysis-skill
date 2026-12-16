@@ -14,6 +14,31 @@ Part of the meta-analysis skill. Record for every row: study_id, es_id, outcome,
 
 Never pool different metrics in one model. If a study reports only percentage effects, yi = ln(1 + pct/100), with the SE converted the same way.
 
+## Does a study qualify for the meta-analysis?
+A study enters a pooled analysis only if all of these hold; otherwise it stays in the review and the narrative synthesis, with the reason recorded:
+1. **Same question:** population, intervention or exposure, comparison and outcome match the analysis (same construct, even if measured with different scales).
+2. **Compatible design:** comparisons that estimate the same quantity (randomized trials with randomized trials; a sensitivity analysis adds quasi-experiments). Correlational and experimental results are not pooled together.
+3. **Between-group contrast:** treatment versus control, not only a pre-post change within the treated group.
+4. **Independent or modelled dependence:** each sample counted once per analysis; several effects from one sample are modelled (multilevel or RVE), never treated as independent.
+5. **Enough statistics:** a mean difference with SDs, a test statistic (t, F with 1 df, chi-square with 1 df, z), an exact p-value, a CI, an odds ratio, a regression coefficient with SE, or r; otherwise contact the authors.
+6. **Same direction coding:** every effect coded so that a positive value means the same thing (e.g., benefit); reverse scales and outcomes where lower is better are flipped and logged.
+7. **Not retracted and not flagged:** check retraction and expression-of-concern status for every included report before analysis and again before submission.
+8. **Enough studies in the category:** the pre-registered minimum (e.g., five); below it, synthesize narratively.
+
+## Cohen's d and Hedges' g
+For two independent groups, d = (M1 - M2) / SD_pooled, with SD_pooled = sqrt(((n1-1)SD1^2 + (n2-1)SD2^2) / (n1 + n2 - 2)); its variance is v = (n1 + n2)/(n1 n2) + d^2 / (2(n1 + n2)). Hedges' g corrects small-sample bias: g = J d with J = 1 - 3/(4(n1 + n2) - 9), and v_g = J^2 v. Report g. Conversions (implemented and self-tested in `scripts/es_convert.R`; `metafor::escalc` covers most of them too):
+| Reported | Conversion to d |
+|---|---|
+| Independent-samples t | d = t sqrt(1/n1 + 1/n2) |
+| F with 1 numerator df | t = sqrt(F), sign taken from the means, then as for t |
+| Point-biserial r | d = 2r / sqrt(1 - r^2) (roughly equal groups); back: r = d / sqrt(d^2 + (n1+n2)^2/(n1 n2)) |
+| Odds ratio | d = ln(OR) sqrt(3) / pi (logit method; Chinn, 2000, Stat Med 19(22), https://doi.org/10.1002/1097-0258(20001130)19:22<3127::AID-SIM784>3.0.CO;2-M) |
+| 2x2 chi-square (df = 1) | r = sqrt(chi-square / N), sign from the data, then as for r |
+| Exact p with group sizes | t from p and df, then as for t (flag as approximate) |
+| SE of each group mean | SD = SE sqrt(n) first; never put an SE where an SD belongs |
+Pre-post (repeated-measures) designs: use the between-group difference in change scores, or the post-test difference adjusted for baseline, standardized by the pooled baseline (or post-test) SD; the variance needs the pre-post correlation, so state the value used and test alternatives. Do not standardize by the SD of change scores (d_z) and pool it with independent-groups d.
+Plausibility: an SMD above about 3 in social or behavioural research is a red flag; check it against the paper before using it.
+
 ## Getting the variance
 In order of preference: reported SE of the estimate; CI (SE = (upper - lower) / (2 x 1.96), on the log scale for ratios); t or z statistic (SE = b / t); exact p-value (z from p, then SE = b / z; flag as approximate); SDs and ns. If none is available, contact the authors (one reminder after two weeks). Do not impute an SE from "p < .05" alone; keep the study in narrative synthesis and say so.
 

@@ -28,6 +28,14 @@ Write a reason for every downgrade. Present a summary-of-findings table: outcome
 - Loignon et al. (2026, JAP): journal checklist, data and code on OSF, author contact with response counts, coder calibration, bare-bones analysis.
 - Busso, Park & Irazoque (2023, IDB working paper): 44 studies, 68 programmes, 431 estimates on business training; content categories that a new review should map onto.
 
+## Common errors and why meta-analyses get retracted
+- Retractions of meta-analyses for methodological flaws have been increasing, especially after 2015, while retractions for ethical violations have been decreasing (Chen et al., 2021, Syst Rev 10, 267, https://doi.org/10.1186/s13643-021-01822-2).
+- The most frequent statistical error is the SE/SD mix-up: putting a standard error where a standard deviation belongs, which inflates SMDs. Among the 20 most highly cited meta-analyses in strength and conditioning research, 85% contained statistical errors and 45% had at least one effect size computed with an SE instead of an SD; 60% of SMDs above 3 came from this mix-up (Kadlec, Sainani & Nimphius, 2023, Sports Med 53(2), https://doi.org/10.1007/s40279-022-01766-0). The same mix-up led to the retraction of two meta-analyses on blood pressure and supplements in the Journal of Human Hypertension (Retraction Watch, 2019).
+- The other recurring errors in that study: outliers not checked; correlated effects from one study treated as independent; effects not weighted by their variance; within-group change reported instead of the between-group difference. Multi-arm trials counted twice (shared control) and subgroup analyses that were not needed or were over-interpreted are also common (Cochrane guidance on common statistical errors).
+- Retracted primary studies inside meta-analyses: in 3,902 meta-analyses that included retracted trials, removing those trials changed the direction of the pooled effect in 8.4% and its statistical significance in 16.0%, with larger impact when a meta-analysis had fewer studies (Xu et al., 2025, BMJ 389, e082068, https://doi.org/10.1136/bmj-2024-082068).
+- An overview that pooled each meta-analysis as one study, instead of pooling the RCTs, was retracted for that reason (PLOS ONE retraction, 2019, mindfulness-based interventions overview).
+**Before submitting:** recheck the three largest and the three most heavily weighted effect sizes against the source tables; screen every SMD above 3; confirm no SE was used as an SD; confirm no sample or control group is counted twice; check every included report's retraction status (Crossref retraction relation through `verify_reference`, the Retraction Watch database, the publisher page).
+
 ## Audit checklist for a published meta-analysis
 1. Does k (studies and effects) match across abstract, text, tables, forest plot and PRISMA?
 2. Was dependence handled (multilevel or RVE), or were several effects per study treated as independent?
@@ -42,3 +50,6 @@ Write a reason for every downgrade. Present a summary-of-findings table: outcome
 11. Is fail-safe N the only publication-bias check? (It is not a valid one.)
 12. For MASEM: two-stage or one-stage, k and N per cell, and are mediation claims limited to what was manipulated?
 13. Were many moderators and interactions tested without correction or a pre-registered plan?
+14. Any SMD above 3? Check whether an SE was used as an SD.
+15. Are within-group pre-post changes pooled as if they were treatment effects?
+16. Does any included study have a retraction or expression of concern?

@@ -13,10 +13,10 @@ Core principle: **the pooled number is only as good as the effect sizes and the 
 | Phase | Read |
 |---|---|
 | 1 Plan (protocol) | this file |
-| 2 Extract and convert effect sizes | `references/effect-sizes.md` |
+| 2 Decide which studies qualify; extract and convert effect sizes (Cohen's d, Hedges' g, r, OR) | `references/effect-sizes.md`, `scripts/es_convert.R` |
 | 3 Model, heterogeneity, moderators | `references/models-and-tests.md` |
 | 4 Small-study effects and sensitivity | `references/models-and-tests.md` |
-| 5 Certainty (GRADE) and reporting | `references/reporting.md` |
+| 5 Certainty (GRADE), common errors and retractions, reporting | `references/reporting.md` |
 | Prevalence, umbrella review / meta-meta-analysis, or MASEM and correlation-based meta-analysis | `references/special-designs.md` |
 | 6 Audit a published meta-analysis | `references/reporting.md`, section "Audit checklist", and `references/special-designs.md` |
 Run the analysis with `scripts/run_meta.R` (tested on `examples/example_effects.csv`, simulated data).
@@ -75,5 +75,9 @@ Read `references/reporting.md`: GRADE for each outcome and category, summary-of-
 - Page et al. (2021), PRISMA 2020, BMJ, https://doi.org/10.1136/bmj.n71
 - Cheung & Chan (2005), two-stage MASEM, Psychol Methods 10(1), https://doi.org/10.1037/1082-989X.10.1.40
 - Jak & Cheung (2020), one-stage MASEM, Psychol Methods 25(4), https://doi.org/10.1037/met0000245
+- Chen et al. (2021), retractions of meta-analyses, Syst Rev 10, 267, https://doi.org/10.1186/s13643-021-01822-2
+- Kadlec, Sainani & Nimphius (2023), common errors in meta-analyses, Sports Med 53(2), https://doi.org/10.1007/s40279-022-01766-0
+- Xu et al. (2025), retracted trials in meta-analyses (VITALITY), BMJ 389, e082068, https://doi.org/10.1136/bmj-2024-082068
+- Chinn (2000), odds ratio to d, Stat Med 19(22), https://doi.org/10.1002/1097-0258(20001130)19:22<3127::AID-SIM784>3.0.CO;2-M
 - Schwarzer et al. (2019), Freeman-Tukey back-transformation, Res Synth Methods 10(3), https://doi.org/10.1002/jrsm.1348
 Cite only for what they say; check specific claims with the citation-claim-checker skill.
