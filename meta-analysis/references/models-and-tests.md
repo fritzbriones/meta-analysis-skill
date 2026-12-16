@@ -16,12 +16,18 @@ Part of the meta-analysis skill. `scripts/run_meta.R` implements the defaults be
 - I-squared is a proportion, not an amount: with large, precise studies I-squared can be high even when tau is small, and with small studies I-squared can be low while tau is large. Interpret I-squared together with tau and the prediction interval, and do not choose fixed versus random effects from I-squared.
 - Q tests alone are not a measure of heterogeneity size. A paper that reports only Q (no tau-squared, I-squared or prediction interval) has not shown how much effects vary.
 
+- **Few studies:** with fewer than about 10 studies, I-squared is biased and its CI is wide (von Hippel, 2015, BMC Med Res Methodol 15, 35, https://doi.org/10.1186/s12874-015-0024-z) and the Q test has little power; report tau with its CI and the prediction interval, and do not read "I-squared = 0" as "no heterogeneity".
+- **The CI is not where study results should fall.** A 95% CI covers the average effect; the range in which most study-level effects (or a new study) should fall is the prediction interval. A check that asks whether 95% of study results fall inside the pooled CI (the "coverage" check in some guides) confuses the two.
+- **Influence diagnostics:** Baujat plot, leave-one-out, Cook's distance. Use them to find studies to examine, not to delete until the data look homogeneous; removing studies "until homogeneity" (cumulative exclusion) is exploratory only.
+
 ## Moderators
 - Pre-registered moderators only; exploratory ones labelled as such.
 - Category moderator: fit without intercept (one estimate per level) and test equality of levels with the HTZ Wald test (`Wald_test(..., test = "HTZ")`; Tipton & Pustejovsky, 2015).
 - Only levels meeting the pooling threshold enter the test; thinner levels are reported narratively. With one or two studies per level the test is meaningless (the script enforces this).
 - Continuous moderators: report the slope with CR2 SE and df; centre the variable.
 - A moderator difference is an association between study features, not a causal effect of the feature: say so.
+- **Within-study versus between-study relationships:** a slope across studies (meta-regression) can differ from, or even reverse, the slope within studies (aggregation or ecological bias). Where studies report outcomes at several levels of the moderator (several doses, programme lengths or follow-ups), estimate the within-study slope, pool it, and compare its sign and size with the meta-regression slope; agreement strengthens the claim (Mikolajewicz & Komarova, 2019).
+- **Clustering studies to find groups** (e.g., k-means) always produces groups; treat any pattern found this way as a hypothesis, not a finding.
 - With covariates (e.g., hours of training, firm size), report the category test with and without them.
 
 ## Small-study effects and selective reporting

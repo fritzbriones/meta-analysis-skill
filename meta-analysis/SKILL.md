@@ -84,5 +84,7 @@ Read `references/reporting.md`: GRADE for each outcome and category, summary-of-
 - Rücker & Schwarzer (2015), P-scores, BMC Med Res Methodol 15, 58, https://doi.org/10.1186/s12874-015-0060-8
 - Nikolakopoulou et al. (2020), CINeMA, PLOS Med 17(4), https://doi.org/10.1371/journal.pmed.1003082
 - Hutton et al. (2015), PRISMA-NMA, Ann Intern Med 162(11), https://doi.org/10.7326/M14-2385
+- Mikolajewicz & Komarova (2019), meta-analysis of basic research, Front Physiol 10, 203, https://doi.org/10.3389/fphys.2019.00203
+- von Hippel (2015), I-squared bias in small meta-analyses, BMC Med Res Methodol 15, 35, https://doi.org/10.1186/s12874-015-0024-z
 - Schwarzer et al. (2019), Freeman-Tukey back-transformation, Res Synth Methods 10(3), https://doi.org/10.1002/jrsm.1348
 Cite only for what they say; check specific claims with the citation-claim-checker skill.

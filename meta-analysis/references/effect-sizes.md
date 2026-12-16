@@ -42,6 +42,13 @@ Plausibility: an SMD above about 3 in social or behavioural research is a red fl
 ## Getting the variance
 In order of preference: reported SE of the estimate; CI (SE = (upper - lower) / (2 x 1.96), on the log scale for ratios); t or z statistic (SE = b / t); exact p-value (z from p, then SE = b / z; flag as approximate); SDs and ns. If none is available, contact the authors (one reminder after two weeks). Do not impute an SE from "p < .05" alone; keep the study in narrative synthesis and say so.
 
+## SD or SE? Sample size or replicates?
+- **Screen the whole sheet for SE/SD mix-ups:** reported SDs should not depend on sample size, whereas SEs shrink as 1/sqrt(n). Regress log(SD) on log(n) across studies (`check_sd_vs_n()` in `scripts/es_convert.R`); a slope near -0.5 means many "SDs" are SEs. Then check flagged rows against the papers (Mikolajewicz & Komarova, 2019, Front Physiol 10, 203, https://doi.org/10.3389/fphys.2019.00203).
+- **When a paper does not say whether it reports SD or SE:** record it as unclear, try the methods section, figure legends and supplements, and contact the authors. If it stays unclear, treat the value as an SE (the conservative choice, since the implied SD is larger and the effect smaller), say so, and test the other choice in sensitivity.
+- **n must count independent units:** technical replicates or repeated measurements of the same firm, person or sample are not independent observations; using them as n inflates precision. Take n as the number of independently randomized units (firms, owners, villages) and record the source.
+- **If a range of n is reported,** extract the lowest value and flag it.
+- **Data read from figures:** use a digitizer (e.g., WebPlotDigitizer or MetaLab), extract twice (or by two people) and record that the value came from a figure.
+
 ## Design problems to handle
 - **Cluster randomization** (villages, markets, groups) without a cluster-robust SE: multiply the variance by the design effect 1 + (m - 1) ICC, with m the average cluster size and ICC from the study or a stated assumption; log the value and test it in sensitivity.
 - **Multiple arms sharing one control:** keep one row per arm; the shared control creates dependence, handled by the multilevel model and robust variance estimation (do not split the control group by hand unless you also use RVE).
