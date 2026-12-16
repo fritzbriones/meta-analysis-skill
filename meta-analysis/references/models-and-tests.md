@@ -44,5 +44,14 @@ Part of the meta-analysis skill. `scripts/run_meta.R` implements the defaults be
 - Influence diagnostics (Viechtbauer & Cheung, 2010): Cook's distance and hat values; never delete an outlier silently.
 - Report which sensitivity analyses change the conclusion, and say so in the Discussion.
 
+## Binary outcomes (2x2 counts)
+`scripts/binary_meta.R` follows the workflow of Balduzzi, Rücker & Schwarzer (2019), who use the `meta` and `metasens` packages; the script uses metafor so it runs here.
+- **Fixed effect:** Mantel-Haenszel, which uses single-zero studies without a continuity correction. **Random effects:** Paule-Mandel tau-squared (recommended for binary outcomes) with Hartung-Knapp CIs, and a prediction interval. Report both and say which is primary.
+- **Zero events:** count single-zero and double-zero studies. Adding 0.5 to every cell biases odds ratios; prefer Mantel-Haenszel or a binomial-normal GLMM (`rma.glmm`) and show the conclusion does not depend on the choice. Double-zero studies carry no information about the OR or RR but do about the risk difference.
+- **Report the risk difference** (or absolute risks) beside a ratio, and the baseline risk it applies to.
+- **Missing outcome data:** main analysis on available cases; then scenarios: missing participants had no event (ICA-0), all missing in one arm had the event, all in the other arm, and informative missingness odds ratios (IMOR, e.g., 0.5 and 2). The script's scenario variances treat imputed counts as observed; for the Higgins-White-Wood IMOR variance use `meta::metamiss`. If results change across plausible scenarios, say so in the conclusions. A subgroup difference between trials with and without dropouts is a warning sign that dropout relates to outcome.
+- **Small-study effects** (10 or more studies): contour-enhanced funnel plot first, to judge whether missing studies sit in non-significant regions; for odds ratios use a test that does not depend on the SE-OR correlation (Harbord score test in `meta::metabias`, or Peters' test, `regtest(predictor = "ninv")`). Trim-and-fill and limit meta-analysis estimates are sensitivity analyses; asymmetry can come from clinical heterogeneity, so do not report the adjusted estimate as the true effect.
+- **Influence and robustness** (Harrer et al., 2021, ch. 5.4): leave-one-out and Baujat plots (`plots.R`), and for small k a GOSH plot (`gosh()` in metafor) to see whether a subset of studies drives heterogeneity; removing outliers is a sensitivity analysis, never the main model.
+
 ## When not to pool
 - Fewer studies than the threshold; incompatible metrics; designs that do not estimate the same quantity (e.g., correlational and experimental); extreme heterogeneity with no plausible common effect. Then synthesize narratively with the SWiM items (vote counting by direction only, with an effect direction plot) and say why pooling was not done.

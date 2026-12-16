@@ -14,7 +14,7 @@ Core principle: **the pooled number is only as good as the effect sizes and the 
 |---|---|
 | 1 Plan (protocol) | this file |
 | 2 Decide which studies qualify; extract and convert effect sizes (Cohen's d, Hedges' g, r, OR) | `references/effect-sizes.md`, `scripts/es_convert.R` |
-| 3 Model, heterogeneity, moderators | `references/models-and-tests.md` |
+| 3 Model, heterogeneity, moderators; binary outcomes (Mantel-Haenszel, Paule-Mandel, zero events, missing outcome data) | `references/models-and-tests.md`, `scripts/binary_meta.R` |
 | 4 Small-study effects and sensitivity | `references/models-and-tests.md` |
 | 5 Certainty (GRADE), common errors and retractions, reporting | `references/reporting.md` |
 | Prevalence, umbrella review / meta-meta-analysis, or MASEM (incl. cross-lagged), psychometric (Hunter-Schmidt) and correlation-based meta-analysis, redundancy and relative weights | `references/special-designs.md`, `scripts/psychometric.R` |
@@ -34,6 +34,9 @@ Fix these in the protocol or registration (OSF, PROSPERO) and do not change them
 7. **Smallest effect of interest** for interpretation (e.g., a 5% change in profits).
 8. **Missing statistics:** author contact with one reminder; no imputation of effect sizes from p-values alone without saying so.
 9. **Coder procedure:** calibration rounds, double extraction of a sample, re-checking of every effect size used in the synthesis.
+10. **Subgroup rules and every technique you will use:** the exact criteria that place a study in a subgroup, each meta-regression variable, and each method from later phases (influence diagnostics, small-study tests, power), so later readers can see what was planned (Harrer et al., 2021, ch. 1.4.2). Post hoc analyses are labelled exploratory.
+11. **Four classic objections, answered in the protocol** (Harrer et al., 2021, ch. 1.3): apples and oranges (how similar studies must be to pool, which follows from the question), garbage in, garbage out (risk of bias and how it enters the analysis), file drawer (grey literature, registries, small-study methods), researcher agenda (registration and conflicts of interest).
+12. **Binary outcomes:** measure (OR, RR or RD), how zero-event and double-zero studies are handled, and how participants with missing outcomes are treated (available-case main analysis plus scenario analyses).
 
 ## Phase 2: Extract and convert
 Read `references/effect-sizes.md`. Rules:
@@ -83,6 +86,8 @@ Read `references/reporting.md`: GRADE for each outcome and category, summary-of-
 - Shaffer, DeGeest & Li (2016), discriminant validity of related constructs, Organ Res Methods 19(1), https://doi.org/10.1177/1094428115598239
 - Tonidandel, LeBreton & Johnson (2009), significance of relative weights, Psychol Methods 14(4), https://doi.org/10.1037/a0017735
 - Lee, Kaul, Krumholz, Pocock, Lam & Zannad (2026), what makes a meta-analysis believable, Lancet 408(10560), 1143-1146, https://doi.org/10.1016/S0140-6736(26)01087-1
+- Balduzzi, Rücker & Schwarzer (2019), how to perform a meta-analysis with R, Evid Based Ment Health 22(4), 153-160, https://doi.org/10.1136/ebmental-2019-300117
+- Harrer, Cuijpers, Furukawa & Ebert (2021), Doing Meta-Analysis with R: A Hands-On Guide, Chapman & Hall/CRC, https://doi.org/10.1201/9781003107347 (free online edition; the {dmetar} companion package)
 - Chen et al. (2021), retractions of meta-analyses, Syst Rev 10, 267, https://doi.org/10.1186/s13643-021-01822-2
 - Kadlec, Sainani & Nimphius (2023), common errors in meta-analyses, Sports Med 53(2), https://doi.org/10.1007/s40279-022-01766-0
 - Xu et al. (2025), retracted trials in meta-analyses (VITALITY), BMJ 389, e082068, https://doi.org/10.1136/bmj-2024-082068
