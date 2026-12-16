@@ -25,7 +25,7 @@ Write a reason for every downgrade. Present a summary-of-findings table: outcome
 - If an earlier meta-analysis exists, compare estimates and explain differences (coverage, metric, model, dates).
 
 ## Exemplars
-- Loignon et al. (2026, JAP): journal checklist, data and code on OSF, author contact with response counts, coder calibration, bare-bones analysis.
+- Loignon et al. (2026, JAP): journal checklist, data and code on OSF, author contact with response counts, coder calibration, bare-bones analysis; cross-lagged MASEM with time lag as a moderator (see special-designs.md C1).
 - Busso, Park & Irazoque (2023, IDB working paper): 44 studies, 68 programmes, 431 estimates on business training; content categories that a new review should map onto.
 
 ## Common errors and why meta-analyses get retracted

@@ -17,7 +17,7 @@ Core principle: **the pooled number is only as good as the effect sizes and the 
 | 3 Model, heterogeneity, moderators | `references/models-and-tests.md` |
 | 4 Small-study effects and sensitivity | `references/models-and-tests.md` |
 | 5 Certainty (GRADE), common errors and retractions, reporting | `references/reporting.md` |
-| Prevalence, umbrella review / meta-meta-analysis, or MASEM and correlation-based meta-analysis | `references/special-designs.md` |
+| Prevalence, umbrella review / meta-meta-analysis, or MASEM (incl. cross-lagged) and correlation-based meta-analysis | `references/special-designs.md` |
 | Network meta-analysis (several interventions compared through common comparators); causal meta-analysis caution for ratio measures | `references/network-meta-analysis.md`, `scripts/run_nma.R` |
 | Figures (forest with prediction interval, contour funnel, Baujat, leave-one-out, bubble, risk-of-bias traffic light, network graph) and extracting candidate statistics from study PDFs | `references/figures-and-pdf-extraction.md`, `scripts/plots.R`, `scripts/extract_stats.py` |
 | 6 Audit a published meta-analysis | `references/reporting.md`, section "Audit checklist", and `references/special-designs.md` |
@@ -77,6 +77,9 @@ Read `references/reporting.md`: GRADE for each outcome and category, summary-of-
 - Page et al. (2021), PRISMA 2020, BMJ, https://doi.org/10.1136/bmj.n71
 - Cheung & Chan (2005), two-stage MASEM, Psychol Methods 10(1), https://doi.org/10.1037/1082-989X.10.1.40
 - Jak & Cheung (2020), one-stage MASEM, Psychol Methods 25(4), https://doi.org/10.1037/met0000245
+- Hamaker, Kuiper & Grasman (2015), critique of the cross-lagged panel model, Psychol Methods 20(1), https://doi.org/10.1037/a0038889
+- Dormann & Griffin (2015), optimal time lags in panel studies, Psychol Methods 20(4), https://doi.org/10.1037/met0000041
+- Kuiper & Ryan (2018), time interval and cross-lagged conclusions, Struct Equ Modeling 25(5), https://doi.org/10.1080/10705511.2018.1431046
 - Chen et al. (2021), retractions of meta-analyses, Syst Rev 10, 267, https://doi.org/10.1186/s13643-021-01822-2
 - Kadlec, Sainani & Nimphius (2023), common errors in meta-analyses, Sports Med 53(2), https://doi.org/10.1007/s40279-022-01766-0
 - Xu et al. (2025), retracted trials in meta-analyses (VITALITY), BMJ 389, e082068, https://doi.org/10.1136/bmj-2024-082068
