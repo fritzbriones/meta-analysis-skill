@@ -48,6 +48,26 @@ missing_scenarios <- function(d, measure = "RR", imor = c(0.5, 2)) {
   rownames(out)[-(1:4)] <- paste0("IMOR_", imor); out
 }
 
+# Subgroups reported within trials (e.g., colonic vs ileal patients in the same RCTs): compare them WITHIN each trial.
+# Fisher et al. (2017, BMJ, j573) "deft" approach: per trial, log(OR_A) - log(OR_B) (independent patients, so
+# variances add), then pool these interactions. The naive "daft" comparison of two separately pooled subgroup ORs
+# mixes within-trial modification with between-trial differences (drug, dose, era, placebo rate).
+# d: one row per trial per subgroup with study, subgroup (two levels), ai, n1i, ci, n2i.
+within_trial_interaction <- function(d, measure = "OR", levels = unique(d$subgroup)[1:2]) {
+  es <- escalc(measure, ai = ai, n1i = n1i, ci = ci, n2i = n2i, data = d)
+  a <- es[es$subgroup == levels[1], c("study", "yi", "vi")]; b <- es[es$subgroup == levels[2], c("study", "yi", "vi")]
+  w <- merge(a, b, by = "study", suffixes = c("_A", "_B"))
+  w$yi <- w$yi_A - w$yi_B; w$vi <- w$vi_A + w$vi_B
+  deft <- rma(yi, vi, data = w, method = "REML", test = "knha")
+  sub_fit <- function(x) rma(yi, vi, data = x, method = "PM")
+  fa <- sub_fit(es[es$subgroup == levels[1], ]); fb <- sub_fit(es[es$subgroup == levels[2], ])
+  daft <- c(est = fa$b[1] - fb$b[1], se = sqrt(fa$se^2 + fb$se^2))
+  list(k_trials_both = nrow(w), deft_ratio = exp(c(est = deft$b[1], lo = deft$ci.lb, hi = deft$ci.ub)), deft_p = deft$pval,
+       deft_tau2 = deft$tau2, daft_ratio = exp(c(est = daft[["est"]], lo = daft[["est"]] - 1.96 * daft[["se"]], hi = daft[["est"]] + 1.96 * daft[["se"]])),
+       note = paste0("Ratio of ORs (", levels[1], " / ", levels[2], "). Report the within-trial (deft) estimate; ",
+                     "trials reporting only one subgroup cannot enter it. Rate credibility with ICEMAN."))
+}
+
 if (sys.nframe() == 0) {
   a <- commandArgs(TRUE)
   if (length(a)) { d <- read.csv(a[1]); m <- if (length(a) > 1) a[2] else "RR"; r <- binary_meta(d, m)
@@ -59,6 +79,12 @@ if (sys.nframe() == 0) {
     set.seed(2); d$m1i <- rpois(13, 5); d$m2i <- rpois(13, 5); print(missing_scenarios(d))
     cat(sprintf("RR %.2f (95%% CI %.2f to %.2f), PI %.2f to %.2f, tau2 %.2f; MH RR %.2f\n", r$pred$pred, r$pred$ci.lb,
                 r$pred$ci.ub, r$pred$pi.lb, r$pred$pi.ub, r$re$tau2, exp(r$mh$b)))
+    # within-trial vs naive subgroup comparison: no true modification, but subgroup B trials have higher-effect drugs
+    set.seed(3); sim <- do.call(rbind, lapply(1:8, function(i) { lor <- if (i <= 4) log(4) else log(1.5)
+      do.call(rbind, lapply(c("A", "B"), function(g) { n <- if (g == "A" && i > 4) 20 else 120; if (g == "B" && i <= 4) n <- 20
+        pc <- .15; pt <- plogis(qlogis(pc) + lor); data.frame(study = i, subgroup = g, ai = rbinom(1, n, pt), n1i = n, ci = rbinom(1, n, pc), n2i = n) })) }))
+    wi <- within_trial_interaction(sim); print(wi[c("deft_ratio", "daft_ratio")])
+    stopifnot(wi$k_trials_both == 8, wi$deft_ratio["lo"] < 1, wi$deft_ratio["hi"] > 1)  # no true modification
     cat("binary_meta self-test passed\n")
   }
 }
