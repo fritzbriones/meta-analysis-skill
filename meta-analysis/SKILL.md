@@ -1,6 +1,6 @@
 ---
 name: meta-analysis
-description: Plan, run, check and report a meta-analysis (including prevalence meta-analyses and umbrella reviews) for a systematic review in management, economics or the social sciences - effect-size extraction and conversion, multilevel random-effects models with robust variance estimation for dependent effects, heterogeneity and prediction intervals, moderator tests, small-study tests, sensitivity analyses, GRADE certainty, and reporting tables and figures, in R with metafor and clubSandwich.
+description: Plan, run, check and report a meta-analysis (including network meta-analyses, prevalence meta-analyses and umbrella reviews) for a systematic review in management, economics or the social sciences - effect-size extraction and conversion, multilevel random-effects models with robust variance estimation for dependent effects, heterogeneity and prediction intervals, moderator tests, small-study tests, sensitivity analyses, GRADE certainty, and reporting tables and figures, in R with metafor and clubSandwich.
 ---
 
 # Meta-analysis
@@ -18,6 +18,7 @@ Core principle: **the pooled number is only as good as the effect sizes and the 
 | 4 Small-study effects and sensitivity | `references/models-and-tests.md` |
 | 5 Certainty (GRADE), common errors and retractions, reporting | `references/reporting.md` |
 | Prevalence, umbrella review / meta-meta-analysis, or MASEM and correlation-based meta-analysis | `references/special-designs.md` |
+| Network meta-analysis (several interventions compared through common comparators); causal meta-analysis caution for ratio measures | `references/network-meta-analysis.md`, `scripts/run_nma.R` |
 | 6 Audit a published meta-analysis | `references/reporting.md`, section "Audit checklist", and `references/special-designs.md` |
 Run the analysis with `scripts/run_meta.R` (tested on `examples/example_effects.csv`, simulated data).
 
@@ -79,5 +80,9 @@ Read `references/reporting.md`: GRADE for each outcome and category, summary-of-
 - Kadlec, Sainani & Nimphius (2023), common errors in meta-analyses, Sports Med 53(2), https://doi.org/10.1007/s40279-022-01766-0
 - Xu et al. (2025), retracted trials in meta-analyses (VITALITY), BMJ 389, e082068, https://doi.org/10.1136/bmj-2024-082068
 - Chinn (2000), odds ratio to d, Stat Med 19(22), https://doi.org/10.1002/1097-0258(20001130)19:22<3127::AID-SIM784>3.0.CO;2-M
+- Salanti (2012), network meta-analysis, Res Synth Methods 3(2), https://doi.org/10.1002/jrsm.1037
+- Rücker & Schwarzer (2015), P-scores, BMC Med Res Methodol 15, 58, https://doi.org/10.1186/s12874-015-0060-8
+- Nikolakopoulou et al. (2020), CINeMA, PLOS Med 17(4), https://doi.org/10.1371/journal.pmed.1003082
+- Hutton et al. (2015), PRISMA-NMA, Ann Intern Med 162(11), https://doi.org/10.7326/M14-2385
 - Schwarzer et al. (2019), Freeman-Tukey back-transformation, Res Synth Methods 10(3), https://doi.org/10.1002/jrsm.1348
 Cite only for what they say; check specific claims with the citation-claim-checker skill.

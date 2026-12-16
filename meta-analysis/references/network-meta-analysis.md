@@ -1,0 +1,34 @@
+# Network meta-analysis (NMA)
+
+Part of the meta-analysis skill. Use when trials compare different interventions with each other and with control (e.g., training vs mentoring vs grants vs control), so that interventions never compared head to head can be compared through common comparators (Salanti, 2012, Res Synth Methods 3(2), https://doi.org/10.1002/jrsm.1037).
+
+## When an NMA is justified
+1. **Transitivity:** trials comparing different pairs must be similar enough in effect modifiers (population, firm size, setting, outcome timing) that each treatment could in principle have been in any trial. Tabulate effect modifiers by comparison before analysis.
+2. **Connected network:** every treatment links to the others through at least one path; draw the network graph (nodes sized by number of participants, edges by number of trials).
+3. **Clear nodes:** define each treatment node precisely (a "business training" node that mixes 2-day and 6-month programmes violates transitivity); register node definitions.
+4. **Enough trials:** with few trials per edge, results are fragile; report how many trials inform each comparison directly.
+
+## Running it
+`scripts/run_nma.R` fits a frequentist contrast-based NMA in metafor (random effects with common heterogeneity across comparisons, rho = 1/2 so multi-arm trials are handled correctly):
+```
+Rscript run_nma.R --data arms.csv --ref control --small_values good|bad --out nma_out
+```
+Input: one row per arm (study, treatment, n, mean, sd; or study, treatment, n, events with `--measure OR`). Output: effects versus the reference with 95% CIs, a league table (cell = row treatment minus column treatment), P-scores, a design-level inconsistency variance with a likelihood-ratio test (approximate global check), and a forest plot. Tested on Senn et al.'s diabetes network (`metadat::dat.senn2013`, 26 trials, 10 treatments; examples/senn2013_arms.csv): tau-squared 0.10 by REML, metformin versus placebo -1.13 (95% CI -1.42 to -0.84).
+If the netmeta package is available, cross-check with `netmeta()` and use `netsplit()` for node-splitting (direct versus indirect evidence per comparison; Dias et al., 2010, Stat Med 29(7-8), https://doi.org/10.1002/sim.3767) and `decomp.design()` for the design-by-treatment test. Graph-theory background: Rücker (2012), Res Synth Methods 3(4), https://doi.org/10.1002/jrsm.1058.
+
+## Inconsistency
+- Inconsistency means direct and indirect evidence disagree. Check globally (design-by-treatment interaction) and locally (node-splitting for each comparison with both direct and indirect evidence).
+- A non-significant global test is weak reassurance when the network is sparse; report local splits.
+- If inconsistency is found, look for effect modifiers (transitivity failure) before reporting pooled network estimates.
+
+## Ranking
+- P-scores (frequentist analogue of SUCRA; Rücker & Schwarzer, 2015, BMC Med Res Methodol 15, 58, https://doi.org/10.1186/s12874-015-0060-8) say how certain we are that a treatment is better than the average competitor; they ignore the size of differences and the certainty of evidence.
+- Never report rankings alone: give the league table and the certainty of each comparison beside them; a top rank based on one small trial is not a recommendation.
+
+## Certainty and reporting
+- Rate confidence in each comparison with CINeMA (within-study bias, reporting bias, indirectness, imprecision, heterogeneity, incoherence; Nikolakopoulou et al., 2020, PLOS Med 17(4), e1003082, https://doi.org/10.1371/journal.pmed.1003082).
+- Report with PRISMA-NMA (Hutton et al., 2015, Ann Intern Med 162(11), https://doi.org/10.7326/M14-2385): network graph, effect-modifier table by comparison, league table, inconsistency checks, rankings with caveats, CINeMA table.
+- Multi-arm trials: enter all arms; never split them into independent two-arm comparisons (that double-counts the shared arm).
+
+## Causal meta-analysis: a caution for ratio measures
+Berenfeld et al. (2025, arXiv:2505.20168, "Causal Meta-Analysis: Rethinking the Foundations of Evidence-Based Medicine"; check the published version) show that classical fixed- and random-effects estimators have a clear causal interpretation for risk differences, but for risk and odds ratios the pooled value need not equal the effect in any defined target population, and they propose arm-based causal aggregation. Practical rule: state the target population of the pooled effect; for binary outcomes, report the risk difference beside RR or OR; for ratio-of-means effects (e.g., profits), say that the pooled ratio is an average across trials, not the effect for a named population, and where arm-level means are in comparable units, check the conclusion with an arm-based estimate.
