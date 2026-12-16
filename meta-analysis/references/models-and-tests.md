@@ -12,6 +12,8 @@ Part of the meta-analysis skill. `scripts/run_meta.R` implements the defaults be
 ## Heterogeneity
 - Report tau-squared at each level and I-squared by level (share of total variance; Higgins & Thompson, 2002, generalised to three levels).
 - Always report the 95% prediction interval beside the CI: the CI says where the average is; the PI says where the effect of a new comparable study is likely to fall (IntHout et al., 2016). A PI that includes zero or harm changes the practical message even when the average is positive.
+- Report tau as well as tau-squared: tau is in the units of the effect size (log ratio, SMD), so it can be read directly (e.g., true effects typically vary by about one tau around the mean), and the prediction interval is built from it. Tau-squared has no universal small/large cut-offs and depends on the metric.
+- I-squared is a proportion, not an amount: with large, precise studies I-squared can be high even when tau is small, and with small studies I-squared can be low while tau is large. Interpret I-squared together with tau and the prediction interval, and do not choose fixed versus random effects from I-squared.
 - Q tests alone are not a measure of heterogeneity size. A paper that reports only Q (no tau-squared, I-squared or prediction interval) has not shown how much effects vary.
 
 ## Moderators
