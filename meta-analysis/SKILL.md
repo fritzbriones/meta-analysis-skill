@@ -17,7 +17,7 @@ Core principle: **the pooled number is only as good as the effect sizes and the 
 | 3 Model, heterogeneity, moderators | `references/models-and-tests.md` |
 | 4 Small-study effects and sensitivity | `references/models-and-tests.md` |
 | 5 Certainty (GRADE) and reporting | `references/reporting.md` |
-| Prevalence (single proportions) or umbrella review / meta-meta-analysis | `references/special-designs.md` |
+| Prevalence, umbrella review / meta-meta-analysis, or MASEM and correlation-based meta-analysis | `references/special-designs.md` |
 | 6 Audit a published meta-analysis | `references/reporting.md`, section "Audit checklist", and `references/special-designs.md` |
 Run the analysis with `scripts/run_meta.R` (tested on `examples/example_effects.csv`, simulated data).
 
@@ -73,5 +73,7 @@ Read `references/reporting.md`: GRADE for each outcome and category, summary-of-
 - IntHout et al. (2016), prediction intervals, BMJ Open 6(7), https://doi.org/10.1136/bmjopen-2015-010247
 - Viechtbauer & Cheung (2010), outlier and influence diagnostics, Res Synth Methods 1(2), https://doi.org/10.1002/jrsm.11
 - Page et al. (2021), PRISMA 2020, BMJ, https://doi.org/10.1136/bmj.n71
+- Cheung & Chan (2005), two-stage MASEM, Psychol Methods 10(1), https://doi.org/10.1037/1082-989X.10.1.40
+- Jak & Cheung (2020), one-stage MASEM, Psychol Methods 25(4), https://doi.org/10.1037/met0000245
 - Schwarzer et al. (2019), Freeman-Tukey back-transformation, Res Synth Methods 10(3), https://doi.org/10.1002/jrsm.1348
 Cite only for what they say; check specific claims with the citation-claim-checker skill.

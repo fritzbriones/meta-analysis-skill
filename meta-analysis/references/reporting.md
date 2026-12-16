@@ -39,3 +39,6 @@ Write a reason for every downgrade. Present a summary-of-findings table: outcome
 8. Can three effect sizes be reproduced from the cited tables?
 9. Do the conclusions use causal language the designs cannot support?
 10. Are data and code shared?
+11. Is fail-safe N the only publication-bias check? (It is not a valid one.)
+12. For MASEM: two-stage or one-stage, k and N per cell, and are mediation claims limited to what was manipulated?
+13. Were many moderators and interactions tested without correction or a pre-registered plan?

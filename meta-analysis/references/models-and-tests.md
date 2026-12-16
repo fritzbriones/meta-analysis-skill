@@ -12,7 +12,7 @@ Part of the meta-analysis skill. `scripts/run_meta.R` implements the defaults be
 ## Heterogeneity
 - Report tau-squared at each level and I-squared by level (share of total variance; Higgins & Thompson, 2002, generalised to three levels).
 - Always report the 95% prediction interval beside the CI: the CI says where the average is; the PI says where the effect of a new comparable study is likely to fall (IntHout et al., 2016). A PI that includes zero or harm changes the practical message even when the average is positive.
-- Q tests alone are not a measure of heterogeneity size.
+- Q tests alone are not a measure of heterogeneity size. A paper that reports only Q (no tau-squared, I-squared or prediction interval) has not shown how much effects vary.
 
 ## Moderators
 - Pre-registered moderators only; exploratory ones labelled as such.
@@ -27,6 +27,8 @@ Part of the meta-analysis skill. `scripts/run_meta.R` implements the defaults be
 - Egger-type test adapted for dependent effects: add the standard error as a moderator in the multilevel model and test it with CR2 (Rodgers & Pustejovsky, 2021). A significant slope means small studies show larger effects; publication bias is one explanation among several (heterogeneity, design differences).
 - PET-PEESE (Stanley & Doucouliagos, 2014) as sensitivity: PET intercept (SE as moderator); if it is significant, report the PEESE intercept (variance as moderator).
 - Funnel plot of study-level averages for display; do not read asymmetry by eye alone.
+- Do not use Rosenthal's fail-safe N: it assumes the missing studies average zero, ignores heterogeneity and says nothing about the size of any bias; Cochrane advises against it. Use the tests above and the design checks below.
+- Egger's classic test assumes one independent effect per study; with several effects per study use the RVE version above.
 - Add design checks that do not need a model: published versus working papers, registered versus unregistered trials, registered trials without reported results.
 
 ## Sensitivity analyses (report all that were planned)
