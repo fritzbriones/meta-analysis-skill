@@ -58,6 +58,10 @@ In order of preference: reported SE of the estimate; CI (SE = (upper - lower) / 
 - **Skewed outcomes and zeros:** log ratios need positive means; if the control mean is near zero, use SMD and say why.
 - **Same trial in several reports:** one study_id; take each estimate from the most complete report; record all report IDs.
 
+- **Same data in several papers:** large cohorts and surveys (national health surveys, biobanks) are analysed in many papers. Code a dataset or cohort ID, model it as a level above the paper (or keep one paper per dataset and outcome), and do not report the sum of study samples as the number of people; call it "combined sample, possibly overlapping".
+- **Adjusted vs zero-order estimates:** do not pool partial correlations or betas from adjusted models with unadjusted r without coding which was used; analyse adjustment as a moderator and say which estimate the main model uses. Converted odds ratios and standardized betas need a stated formula (betas are not correlations).
+- **Corrections for unreliability with default values:** a blanket reliability of .70 for single items inflates each r by about 1/sqrt(.70 x ryy); report corrected and uncorrected pooled estimates, the share of imputed reliabilities, and do not compare corrected effects across domains whose imputation rates differ.
+
 ## Coding quality
 - Calibrate first: coders jointly code a few studies (e.g., five) in up to three rounds, revising the codebook each round.
 - Double-extract a random 20% and report agreement (Krippendorff's alpha per field); re-check every effect size used in the synthesis against the source table.
